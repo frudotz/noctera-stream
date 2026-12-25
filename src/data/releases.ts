@@ -44,7 +44,8 @@ export const releases: Release[] = [
       youtube: "https://www.youtube.com/watch?v=uxRP70YGYwU",
       soundcloud: null,
       deezer: "https://www.deezer.com/tr/album/1171537222",
-      amazonMusic: null,
+      amazonMusic: "https://music.amazon.com/tracks/B0HWGY2BFQ",
+      tidal: "https://tidal.com/track/588432390/u",
     },
   },
   {
@@ -70,12 +71,13 @@ export const releases: Release[] = [
     },
     links: {
       spotify: "https://open.spotify.com/intl-tr/track/6q7tXn7nJYXpnov6foiNEw",
-      appleMusic: null,
+      appleMusic: "https://music.apple.com/tr/song/sevgi-ve-i-nan%C3%A7-feat-rath/6823794427",
       youtubeMusic: "https://music.youtube.com/watch?v=uzg3eFMnwcQ",
       youtube: "https://www.youtube.com/watch?v=uzg3eFMnwcQ",
       soundcloud: null,
-      deezer: null,
-      amazonMusic: null,
+      deezer: "https://www.deezer.com/tr/album/1123516112",
+      amazonMusic: "https://music.amazon.com/tracks/B0HN8XF51F",
+      tidal: "https://tidal.com/track/570572955",
     },
   },
   {
@@ -105,8 +107,9 @@ export const releases: Release[] = [
       youtubeMusic: "https://music.youtube.com/watch?v=5yWB0_cgzt0",
       youtube: "https://www.youtube.com/watch?v=5yWB0_cgzt0",
       soundcloud: null,
-      deezer: null,
-      amazonMusic: null,
+      deezer: "https://www.deezer.com/tr/album/1123517962",
+      amazonMusic: "https://music.amazon.com/tracks/B0HN9B4H4S",
+      tidal: "https://tidal.com/track/570571989",
     },
   },
   {
@@ -137,6 +140,7 @@ export const releases: Release[] = [
       soundcloud: null,
       deezer: "https://link.deezer.com/s/34H4DbQmLvD2jbaBt6Wa6",
       amazonMusic: "https://music.amazon.com/tracks/B0HMW1L2WS",
+      tidal: "https://tidal.com/track/569340475",
     },
   },
   {
@@ -168,6 +172,7 @@ export const releases: Release[] = [
       soundcloud: null,
       deezer: "https://www.deezer.com/tr/track/4316324352",
       amazonMusic: "https://music.amazon.com/tracks/B0HLCLVSJR",
+      tidal: "https://tidal.com/track/565143720",
     },
   },
 ];

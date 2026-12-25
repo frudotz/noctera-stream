@@ -200,6 +200,7 @@ const PLATFORMS: [RegExp, string][] = [
   [/(^|\.)soundcloud\.com$/, "SoundCloud"],
   [/(^|\.)deezer\.com$/, "Deezer"],
   [/^music\.amazon\./, "Amazon Music"],
+  [/(^|\.)tidal\.com$/, "TIDAL"],
   [/(^|\.)(x|twitter)\.com$/, "X"],
   [/^(t\.me|telegram\.me)$/, "Telegram"],
   [/(^|\.)discord\.(com|gg)$/, "Discord"],

@@ -56,7 +56,7 @@ Add an entry at the top of `src/data/releases.ts`, move `latest: true` to it, an
   links: {
     spotify: "https://open.spotify.com/...",
     appleMusic: null,            // → "Soon"
-    // youtubeMusic, youtube, soundcloud, deezer, amazonMusic
+    // youtubeMusic, youtube, soundcloud, deezer, amazonMusic, tidal
   },
 },
 ```
