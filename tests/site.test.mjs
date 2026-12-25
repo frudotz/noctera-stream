@@ -37,12 +37,14 @@ const titles = (section) => section.rows.map((r) => r.title);
 const PRODUCER = "Main Producer / Executive Producer";
 // The catalogue as published: newest first, same-day releases in catalogue order.
 const catalogue = [
+  { slug: "hipnoz", no: "005", title: "Hipnoz", credit: "BOEM feat. Eilul", date: "2026-12-25", people: ["BOEM"], by: ["BOEM"], noProducer: true },
   { slug: "sevgi-ve-inanc", no: "004", title: "Sevgi ve İnanç", credit: "BOEM & RATH", date: "2026-10-16", people: ["BOEM", "RATH", "SIARA"] },
   { slug: "kor-duygular", no: "003", title: "Kör Duygular", credit: "BOEM & RATH", date: "2026-10-16", people: ["BOEM", "RATH", "SIARA"] },
   { slug: "karanligi-ben-secmedim", no: "002", title: "Karanlığı Ben Seçmedim", credit: "RATH", date: "2026-10-13", people: ["RATH", "SIARA"] },
   { slug: "bi-dus-ver", no: "001", title: "Bi' Düş Ver", credit: "BOEM & RATH", date: "2026-09-29", people: ["BOEM", "RATH", "SIARA"] },
 ];
-const BOEM_RELEASES = ["Sevgi ve İnanç", "Kör Duygular", "Bi' Düş Ver"];
+const RATH_FEATURED = ["Sevgi ve İnanç", "Kör Duygular", "Bi' Düş Ver"];
+const BOEM_RELEASES = ["Hipnoz", ...RATH_FEATURED];
 
 test("homepage roster heading is CREW", () => {
   const html = page("/");
@@ -61,13 +63,13 @@ test("RATH: RELEASES (own release only), then FEATURED ON (the BOEM releases)", 
   const sections = profileSections("/artists/rath/");
   assert.deepEqual(sections.map((s) => s.heading.toUpperCase()), ["RELEASES", "FEATURED ON"]);
   assert.deepEqual(titles(sections[0]), ["Karanlığı Ben Seçmedim"]);
-  assert.deepEqual(titles(sections[1]), BOEM_RELEASES);
+  assert.deepEqual(titles(sections[1]), RATH_FEATURED);
 });
 
 test("SIARA: WORKS lists every production credit with its role; no RELEASES or FEATURED ON", () => {
   const sections = profileSections("/artists/siara/");
   assert.deepEqual(sections.map((s) => s.heading.toUpperCase()), ["WORKS"]);
-  assert.deepEqual(titles(sections[0]), catalogue.map((r) => r.title));
+  assert.deepEqual(titles(sections[0]), catalogue.filter((r) => !r.noProducer).map((r) => r.title));
   for (const row of sections[0].rows) assert.equal(row.role, PRODUCER, `${row.title} role`);
 });
 
@@ -87,12 +89,12 @@ test("release pages keep their URLs, credits, dates, contributors and JSON-LD", 
     assert.equal(text(html.match(/<p class="release__artist">(.*?)<\/p>/s)[1]), r.credit);
     assert.ok(html.includes(`<time dateTime="${r.date}">`), `${r.slug} date`);
     assert.deepEqual([...html.matchAll(/class="person__name[^"]*"[^>]*>([^<]+)</g)].map((m) => m[1]), r.people);
-    assert.ok(html.includes(`<span class="person__role">${PRODUCER}</span>`), `${r.slug} producer role`);
+    if (!r.noProducer) assert.ok(html.includes(`<span class="person__role">${PRODUCER}</span>`), `${r.slug} producer role`);
     const graph = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1])["@graph"];
     const album = graph.find((n) => n["@type"] === "MusicAlbum");
     const ids = (names) => names.map((n) => ({ "@id": `https://noctera.stream/artists/${n.toLowerCase()}/#person` }));
-    assert.deepEqual(album.byArtist, ids(r.credit.split(" & ")));
-    assert.deepEqual(album.producer, ids(["SIARA"]));
+    assert.deepEqual(album.byArtist, ids(r.by ?? r.credit.split(" & ")));
+    if (!r.noProducer) assert.deepEqual(album.producer, ids(["SIARA"]));
   }
 });
 
@@ -100,7 +102,7 @@ test("homepage keeps catalogue numbers, order and the featured latest release", 
   const html = page("/");
   const rows = [...html.matchAll(/<a class="nb-row" href="\/releases\/([^/]+)\/"><span class="nb-row__no nb-mono">(\d+)<\/span>/g)];
   assert.deepEqual(rows.map(([, slug, no]) => [slug, no]), catalogue.map((r) => [r.slug, r.no]));
-  assert.match(html.match(/<div class="nb-hero">.*?<\/a>/s)[0], /href="\/releases\/sevgi-ve-inanc\/"/);
+  assert.match(html.match(/<div class="nb-hero">.*?<\/a>/s)[0], /href="\/releases\/hipnoz\/"/);
 });
 
 test("sitemap keeps every artist and release URL", () => {
