@@ -12,6 +12,42 @@ import type { Release } from "./types";
  */
 export const releases: Release[] = [
   {
+    slug: "hipnoz",
+    catalogNumber: "NOCTERA-005",
+    title: "Hipnoz",
+    titleLang: "tr",
+    artists: ["boem"],
+    // Eilul and Satowave have no profile pages; they are credited under `guests`.
+    credit: "BOEM feat. Eilul",
+    contributors: [{ artist: "siara", role: "Main Producer / Executive Producer" }],
+    guests: [
+      { name: "Eilul", role: "Featured Artist" },
+      { name: "Satowave", role: "Mix" },
+    ],
+    type: "Single",
+    year: "2026",
+    releaseDate: "2026-12-25",
+    latest: true,
+    cover: {
+      src: "/assets/hipnoz-cover.png",
+      width: 2000,
+      variants: [
+        { src: "/assets/hipnoz-cover-640.webp", width: 640 },
+        { src: "/assets/hipnoz-cover-1200.webp", width: 1200 },
+      ],
+      share: { src: "/assets/hipnoz-cover-1200.jpg", width: 1200 },
+    },
+    links: {
+      spotify: "https://open.spotify.com/track/3VjArlWPoKgbWzrqsUwVlm",
+      appleMusic: "https://music.apple.com/tr/album/hi-pnoz-feat-eilul/6848321228",
+      youtubeMusic: "https://music.youtube.com/watch?v=uxRP70YGYwU",
+      youtube: "https://www.youtube.com/watch?v=uxRP70YGYwU",
+      soundcloud: null,
+      deezer: "https://www.deezer.com/tr/album/1171537222",
+      amazonMusic: null,
+    },
+  },
+  {
     slug: "sevgi-ve-inanc",
     catalogNumber: "NOCTERA-004",
     title: "Sevgi ve İnanç",
@@ -23,7 +59,6 @@ export const releases: Release[] = [
     type: "Single",
     year: "2026",
     releaseDate: "2026-10-16",
-    latest: true,
     cover: {
       src: "/assets/sevgi-ve-inanc-cover.png",
       width: 2000,
