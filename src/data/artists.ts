@@ -73,7 +73,7 @@ export const artists: Artist[] = [
       "SIARA (Ahmet Safvan Aydın), müzik çalışmalarını NOCTERA ekibiyle sürdüren müzik prodüktörü. “Bi Düş Ver” projesinde ana prodüktör ve idari prodüktör olarak görev aldı.",
     image: photo("siara.jpeg", 3840, "SIARA — NOCTERA producer"),
     links: {
-      instagram: ["https://www.instagram.com/ahmetsfvanaydin", "https://www.instagram.com/siaramadethis"],
+      instagram: "https://www.instagram.com/siaramadethis",
       spotify: null,
       appleMusic: null,
       youtube: null,
