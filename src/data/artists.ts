@@ -8,16 +8,16 @@ import siaraBio from "./bios/siara.txt?raw";
  * A square photo in /public/assets/artists/ with -640.webp, -1200.webp and
  * -1200.jpg copies next to it (see README → Artwork).
  */
-function photo(file: string, width: number, alt: string): Picture & { alt: string } {
+function photo(file: string, width: number, alt: string, large = 1200): Picture & { alt: string } {
   const base = `/assets/artists/${file.replace(/\.[^.]+$/, "")}`;
   return {
     src: `/assets/artists/${file}`,
     width,
     variants: [
       { src: `${base}-640.webp`, width: 640 },
-      { src: `${base}-1200.webp`, width: 1200 },
+      { src: `${base}-${large}.webp`, width: large },
     ],
-    share: { src: `${base}-1200.jpg`, width: 1200 },
+    share: { src: `${base}-${large}.jpg`, width: large },
     alt,
   };
 }
@@ -35,7 +35,7 @@ export const artists: Artist[] = [
     role: "",
     summary:
       "BOEM (Muhammed Emin Dönmez), ilk profesyonel projesi “Bi Düş Ver” ile dinleyici karşısına çıkan sanatçı ve söz yazarı. Rap ve Hip-Hop başta olmak üzere üretim yapıyor.",
-    image: photo("boem.jpg", 2776, "BOEM — NOCTERA artist"),
+    image: photo("boem.jpg", 1024, "BOEM — NOCTERA artist", 1024),
     links: {
       instagram: "https://www.instagram.com/boem1n",
       spotify: null,
