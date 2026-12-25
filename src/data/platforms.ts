@@ -9,6 +9,7 @@ export const streamingPlatforms: { key: StreamingPlatform; label: string }[] = [
   { key: "soundcloud", label: "SoundCloud" },
   { key: "deezer", label: "Deezer" },
   { key: "amazonMusic", label: "Amazon Music" },
+  { key: "tidal", label: "TIDAL" },
 ];
 
 /** Display order and names of an artist's links. */

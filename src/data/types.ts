@@ -26,7 +26,8 @@ export type StreamingPlatform =
   | "youtube"
   | "soundcloud"
   | "deezer"
-  | "amazonMusic";
+  | "amazonMusic"
+  | "tidal";
 
 export type ArtistPlatform =
   | "instagram"
