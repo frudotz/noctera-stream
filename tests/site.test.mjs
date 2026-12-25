@@ -37,7 +37,7 @@ const titles = (section) => section.rows.map((r) => r.title);
 const PRODUCER = "Main Producer / Executive Producer";
 // The catalogue as published: newest first, same-day releases in catalogue order.
 const catalogue = [
-  { slug: "hipnoz", no: "005", title: "Hipnoz", credit: "BOEM feat. Eilul", date: "2026-12-25", people: ["BOEM", "SIARA"], by: ["BOEM"] },
+  { slug: "hipnoz", no: "005", title: "Hipnoz", credit: "BOEM feat. Eilul", date: "2026-12-25", people: ["BOEM", "SIARA", "Eilul", "Satowave"], by: ["BOEM"] },
   { slug: "sevgi-ve-inanc", no: "004", title: "Sevgi ve İnanç", credit: "BOEM & RATH", date: "2026-10-16", people: ["BOEM", "RATH", "SIARA"] },
   { slug: "kor-duygular", no: "003", title: "Kör Duygular", credit: "BOEM & RATH", date: "2026-10-16", people: ["BOEM", "RATH", "SIARA"] },
   { slug: "karanligi-ben-secmedim", no: "002", title: "Karanlığı Ben Seçmedim", credit: "RATH", date: "2026-10-13", people: ["RATH", "SIARA"] },

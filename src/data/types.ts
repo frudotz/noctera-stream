@@ -57,6 +57,8 @@ export type Release = {
   featured?: string[];
   /** Other roster members who worked on the release (not part of the credit line). */
   contributors?: { artist: string; role: string }[];
+  /** Credited people without a profile page (guest artists, mixing, …): name and role only, shown on the release page. */
+  guests?: { name: string; role: string }[];
   type: string;
   year: string;
   /** Release day as a calendar date, "YYYY-MM-DD" (no time or time zone, so it never shifts). Its year must match `year`. */

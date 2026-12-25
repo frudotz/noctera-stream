@@ -84,6 +84,8 @@ Photos go in `public/assets/artists/` — the original plus `-640.webp`, `-1200.
 
 To credit someone on a release without adding them to the credit line (e.g. a producer), use `contributors` on the release: `contributors: [{ artist: "siara", role: "Main Producer / Executive Producer" }]`. The release then appears on their artist page with that role.
 
+To credit someone who has no profile page (a guest artist, the mixing engineer), use `guests` on the release: `guests: [{ name: "Satowave", role: "Mix" }]`. They appear on the release page as name and role only, with no links.
+
 Each artist page lists a release in exactly one section, in this order (empty sections are hidden; each is newest first, in catalogue order):
 
 - **Releases** — releases where they are a credited artist and not a featured guest.

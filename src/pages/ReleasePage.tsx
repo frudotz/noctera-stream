@@ -15,7 +15,7 @@ export function ReleasePage({ release }: Props) {
         headingLevel={1}
         showCopyLink
       />
-      <ArtistList people={peopleOf(release)} />
+      <ArtistList people={peopleOf(release)} guests={release.guests} />
     </Layout>
   );
 }

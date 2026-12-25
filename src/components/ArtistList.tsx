@@ -5,11 +5,13 @@ import { Band } from "./Band";
 type Props = {
   /** Artists with an optional role (their general role, or their role on a release). */
   people: { artist: Artist; role: string }[];
+  /** People without a profile page: name and role, no links. */
+  guests?: { name: string; role: string }[];
 };
 
 /** One line per artist: name (to the artist page), role if known, external profiles. */
-export function ArtistList({ people }: Props) {
-  if (people.length === 0) return null;
+export function ArtistList({ people, guests = [] }: Props) {
+  if (people.length === 0 && guests.length === 0) return null;
 
   return (
     <Band heading="Artists">
@@ -36,6 +38,12 @@ export function ArtistList({ people }: Props) {
                 </a>
               ))}
             </span>
+          </li>
+        ))}
+        {guests.map(({ name, role }) => (
+          <li key={name} className="person">
+            <span className="person__name">{name}</span>
+            <span className="person__role">{role}</span>
           </li>
         ))}
       </ul>

@@ -17,9 +17,13 @@ export const releases: Release[] = [
     title: "Hipnoz",
     titleLang: "tr",
     artists: ["boem"],
-    // Eilul is a guest without a profile page, so she is credited in the line only.
+    // Eilul and Satowave have no profile pages; they are credited under `guests`.
     credit: "BOEM feat. Eilul",
     contributors: [{ artist: "siara", role: "Main Producer / Executive Producer" }],
+    guests: [
+      { name: "Eilul", role: "Featured Artist" },
+      { name: "Satowave", role: "Mix" },
+    ],
     type: "Single",
     year: "2026",
     releaseDate: "2026-12-25",
