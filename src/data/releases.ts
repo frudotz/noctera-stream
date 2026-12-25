@@ -19,6 +19,7 @@ export const releases: Release[] = [
     artists: ["boem"],
     // Eilul is a guest without a profile page, so she is credited in the line only.
     credit: "BOEM feat. Eilul",
+    contributors: [{ artist: "siara", role: "Main Producer / Executive Producer" }],
     type: "Single",
     year: "2026",
     releaseDate: "2026-12-25",
