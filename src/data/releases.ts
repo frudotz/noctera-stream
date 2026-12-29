@@ -41,7 +41,7 @@ export const releases: Release[] = [
       spotify: "https://open.spotify.com/track/3VjArlWPoKgbWzrqsUwVlm",
       appleMusic: "https://music.apple.com/tr/album/hi-pnoz-feat-eilul/6848321228",
       youtubeMusic: "https://music.youtube.com/watch?v=uxRP70YGYwU",
-      youtube: "https://www.youtube.com/watch?v=uxRP70YGYwU",
+      youtube: "https://www.youtube.com/watch?v=vK3iQ_fW5YE",
       soundcloud: null,
       deezer: "https://www.deezer.com/tr/album/1171537222",
       amazonMusic: "https://music.amazon.com/tracks/B0HWGY2BFQ",
